@@ -1,0 +1,38 @@
+Сбои (failures.txt):
+  [2026-12-07T11:16:38Z] опыт alos, гарантия at_least_once
+  [2026-12-07T11:16:56Z] оба экземпляра в состоянии RUNNING
+  [2026-12-07T11:16:56Z] $ docker compose run --rm tools generate.sh
+  [2026-12-07T11:17:37Z] отправлено поставщиком: 1860 из 8949
+  [2026-12-07T11:17:37Z] $ docker kill hw-transfers-streams-1
+  [2026-12-07T11:17:56Z] $ docker start hw-transfers-streams-1
+  [2026-12-07T11:18:37Z] отправлено поставщиком: 4755 из 8949
+  [2026-12-07T11:18:37Z] $ docker kill hw-transfers-streams-2
+  [2026-12-07T11:18:56Z] $ docker start hw-transfers-streams-2
+  [2026-12-07T11:20:07Z] поставщик закончил отправку: 8949 записей в transfers
+  [2026-12-07T11:20:33Z] отставание группы transfers-alos нулевое
+  [2026-12-07T11:21:28Z] готово, результаты в results/alos/
+
+Журнал приложения (app.log), время UTC:
+  ~ итог: восстановлений хранилищ 24, из них не с нулевого оффсета changelog: 0
+  streams-1 2026-12-07T11:16:53 запуск JVM
+  streams-1 2026-12-07T11:16:53 Состояние приложения: CREATED -> REBALANCING
+  streams-2 2026-12-07T11:16:53 запуск JVM
+  streams-2 2026-12-07T11:16:53 Состояние приложения: CREATED -> REBALANCING
+  streams-1 2026-12-07T11:16:54 восстановлено хранилищ: 1, записей changelog: 0
+  streams-2 2026-12-07T11:16:54 восстановлено хранилищ: 1, записей changelog: 0
+  streams-1 2026-12-07T11:16:55 восстановлено хранилищ: 5, записей changelog: 0
+  streams-1 2026-12-07T11:16:55 Состояние приложения: REBALANCING -> RUNNING
+  streams-2 2026-12-07T11:16:55 восстановлено хранилищ: 5, записей changelog: 0
+  streams-2 2026-12-07T11:16:55 Состояние приложения: REBALANCING -> RUNNING
+  streams-1 2026-12-07T11:17:57 запуск JVM
+  streams-1 2026-12-07T11:17:57 Состояние приложения: CREATED -> REBALANCING
+  streams-1 2026-12-07T11:18:21 восстановлено хранилищ: 6, записей changelog: 2643
+  streams-1 2026-12-07T11:18:21 Состояние приложения: REBALANCING -> RUNNING
+  streams-2 2026-12-07T11:18:21 Состояние приложения: RUNNING -> REBALANCING
+  streams-2 2026-12-07T11:18:21 Состояние приложения: REBALANCING -> RUNNING
+  streams-2 2026-12-07T11:18:56 запуск JVM
+  streams-2 2026-12-07T11:18:56 Состояние приложения: CREATED -> REBALANCING
+  streams-1 2026-12-07T11:19:21 Состояние приложения: RUNNING -> REBALANCING
+  streams-1 2026-12-07T11:19:21 Состояние приложения: REBALANCING -> RUNNING
+  streams-2 2026-12-07T11:19:21 восстановлено хранилищ: 6, записей changelog: 6378
+  streams-2 2026-12-07T11:19:21 Состояние приложения: REBALANCING -> RUNNING

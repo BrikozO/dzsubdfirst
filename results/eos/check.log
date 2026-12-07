@@ -1,0 +1,43 @@
+ Container hw-transfers-kafka-3-1 Running 
+ Container hw-transfers-kafka-1-1 Running 
+ Container hw-transfers-kafka-2-1 Running 
+ Container hw-transfers-controller-1 Running 
+ Container hw-transfers-tools-run-20420d51a6c9 Creating 
+ Container hw-transfers-tools-run-20420d51a6c9 Created 
+→ Настройки топиков
+  Topic: transfers  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+  Topic: eos.ledger  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+  Topic: eos.balances  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=compact
+  Topic: eos.duplicates  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+→ Читаю eos.ledger (read_committed)
+  записей: 16000
+→ Читаю eos.ledger (read_uncommitted)
+  записей: 17318
+→ Читаю eos.balances (read_committed)
+  записей: 16000
+→ Читаю eos.duplicates (read_committed)
+  записей: 949
+
+Результаты для префикса eos (чтение read_committed)
+
+Проводки (eos.ledger)
+  записей: 16000, ожидалось 16000
+  записей при read_uncommitted: 17318 (из отменённых транзакций: 1318)
+  переводов верно: 8000 из 8000
+  без проводок: 0, с одной проводкой: 0, с лишними: 0, с неверными: 0
+  неизвестных идентификаторов: 0, строк не по формату: 0
+
+Балансы (eos.balances)
+  записей: 16000, счетов: 201 из 201, сумма последних балансов: 0
+  счетов с балансом не как в эталоне: 0, лишних счетов: 0
+
+Дубли (eos.duplicates)
+  записей: 949, поставщик прислал: 949, лишних: 0, пропущенных: 0
+
+Проверки
+  ✓ C1  каждый перевод – ровно две верные проводки
+  ✓ C2  сумма балансов равна 0
+  ✓ C3  балансы совпадают с эталоном
+  ✓ C4  отбракованы ровно дубли поставщика
+
+Сохранено: results/eos/check.txt (дампы топиков – в results/eos/)

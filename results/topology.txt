@@ -1,0 +1,51 @@
+Topologies:
+   Sub-topology: 0
+    Source: transfers-source (topics: [transfers])
+      --> dedup
+    Processor: dedup (stores: [dedup-store])
+      --> route-
+      <-- transfers-source
+    Processor: route- (stores: [])
+      --> route-new, route-duplicate
+      <-- dedup
+    Processor: route-new (stores: [])
+      --> to-ledger-entries
+      <-- route-
+    Processor: to-ledger-entries (stores: [])
+      --> entry-amount, ledger-sink
+      <-- route-new
+    Processor: entry-amount (stores: [])
+      --> ledger-by-account-repartition-filter
+      <-- to-ledger-entries
+    Processor: route-duplicate (stores: [])
+      --> duplicate-raw
+      <-- route-
+    Processor: duplicate-raw (stores: [])
+      --> duplicates-sink
+      <-- route-duplicate
+    Processor: ledger-by-account-repartition-filter (stores: [])
+      --> ledger-by-account-repartition-sink
+      <-- entry-amount
+    Sink: duplicates-sink (topic: eos.duplicates)
+      <-- duplicate-raw
+    Sink: ledger-by-account-repartition-sink (topic: ledger-by-account-repartition)
+      <-- ledger-by-account-repartition-filter
+    Sink: ledger-sink (topic: eos.ledger)
+      <-- to-ledger-entries
+
+  Sub-topology: 1
+    Source: ledger-by-account-repartition-source (topics: [ledger-by-account-repartition])
+      --> balance-aggregate
+    Processor: balance-aggregate (stores: [balances-store])
+      --> balance-changes
+      <-- ledger-by-account-repartition-source
+    Processor: balance-changes (stores: [])
+      --> balance-to-string
+      <-- balance-aggregate
+    Processor: balance-to-string (stores: [])
+      --> balances-sink
+      <-- balance-changes
+    Sink: balances-sink (topic: eos.balances)
+      <-- balance-to-string
+
+

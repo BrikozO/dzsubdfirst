@@ -1,0 +1,3 @@
+Topic: transfers-eos-balances-store-changelog  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=compact,message.timestamp.type=CreateTime
+Topic: transfers-eos-dedup-store-changelog  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=compact,message.timestamp.type=CreateTime
+Topic: transfers-eos-ledger-by-account-repartition  PartitionCount: 6  ReplicationFactor: 3  Configs: min.insync.replicas=2,cleanup.policy=delete,segment.bytes=52428800,retention.ms=-1,message.timestamp.type=CreateTime

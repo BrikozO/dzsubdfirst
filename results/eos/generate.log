@@ -1,0 +1,19 @@
+[2026-12-07T11:12:15Z]  Container hw-transfers-kafka-3-1 Running 
+[2026-12-07T11:12:15Z]  Container hw-transfers-kafka-1-1 Running 
+[2026-12-07T11:12:15Z]  Container hw-transfers-kafka-2-1 Running 
+[2026-12-07T11:12:15Z]  Container hw-transfers-controller-1 Running 
+[2026-12-07T11:12:15Z]  Container hw-transfers-tools-run-2e46b47be455 Creating 
+[2026-12-07T11:12:15Z]  Container hw-transfers-tools-run-2e46b47be455 Created 
+[2026-12-07T11:12:15Z] → Проверяю топик transfers
+[2026-12-07T11:12:16Z]   Topic: transfers	TopicId: xYMGPMxURXyHlhem2iyNBQ	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+[2026-12-07T11:12:17Z] → Отправляю набор со скоростью не выше 50 записей/с (около 179 с)
+[2026-12-07T11:12:38Z]   отправлено 1000 из 8949
+[2026-12-07T11:12:59Z]   отправлено 2000 из 8949
+[2026-12-07T11:13:20Z]   отправлено 3000 из 8949
+[2026-12-07T11:13:40Z]   отправлено 4000 из 8949
+[2026-12-07T11:14:01Z]   отправлено 5000 из 8949
+[2026-12-07T11:14:22Z]   отправлено 6000 из 8949
+[2026-12-07T11:14:43Z]   отправлено 7000 из 8949
+[2026-12-07T11:15:04Z]   отправлено 8000 из 8949
+[2026-12-07T11:15:23Z]   отправлено 8949 из 8949
+[2026-12-07T11:15:25Z] ✓ Готово за 187 с; в топике transfers записей: 8949

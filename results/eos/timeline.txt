@@ -1,0 +1,59 @@
+Сбои (failures.txt):
+  [2026-12-07T11:11:57Z] опыт eos, гарантия exactly_once
+  [2026-12-07T11:12:15Z] оба экземпляра в состоянии RUNNING
+  [2026-12-07T11:12:15Z] $ docker compose run --rm tools generate.sh
+  [2026-12-07T11:12:56Z] отправлено поставщиком: 1865 из 8949
+  [2026-12-07T11:12:56Z] $ docker kill hw-transfers-streams-1
+  [2026-12-07T11:13:15Z] $ docker start hw-transfers-streams-1
+  [2026-12-07T11:13:56Z] отправлено поставщиком: 4720 из 8949
+  [2026-12-07T11:13:56Z] $ docker kill hw-transfers-streams-2
+  [2026-12-07T11:14:15Z] $ docker start hw-transfers-streams-2
+  [2026-12-07T11:15:26Z] поставщик закончил отправку: 8949 записей в transfers
+  [2026-12-07T11:15:33Z] отставание группы transfers-eos нулевое
+  [2026-12-07T11:16:38Z] готово, результаты в results/eos/
+
+Журнал приложения (app.log), время UTC:
+  ~ итог: восстановлений хранилищ 36, из них не с нулевого оффсета changelog: 0
+  streams-2 2026-12-07T11:12:12 запуск JVM
+  streams-1 2026-12-07T11:12:12 запуск JVM
+  streams-1 2026-12-07T11:12:12 Состояние приложения: CREATED -> REBALANCING
+  streams-2 2026-12-07T11:12:12 Состояние приложения: CREATED -> REBALANCING
+  streams-2 2026-12-07T11:12:14 восстановлено хранилищ: 6, записей changelog: 0
+  streams-1 2026-12-07T11:12:14 восстановлено хранилищ: 1, записей changelog: 0
+  streams-2 2026-12-07T11:12:15 Состояние приложения: REBALANCING -> RUNNING
+  streams-1 2026-12-07T11:12:15 восстановлено хранилищ: 5, записей changelog: 0
+  streams-1 2026-12-07T11:12:15 Состояние приложения: REBALANCING -> RUNNING
+  streams-1 2026-12-07T11:13:16 запуск JVM
+  streams-1 2026-12-07T11:13:16 Состояние приложения: CREATED -> REBALANCING
+  streams-1 2026-12-07T11:13:16 TaskCorrupted: локальное состояние без checkpoint стирается
+  streams-2 2026-12-07T11:13:32 поток отстранён (fenced), задачи закрываются как зомби
+  streams-2 2026-12-07T11:13:32 InvalidProducerEpochException: транзакция отменена координатором, эпоха продюсера повышена
+  streams-2 2026-12-07T11:13:32 задачи закрыты dirty
+  streams-2 2026-12-07T11:13:40 Состояние приложения: RUNNING -> REBALANCING
+  streams-2 2026-12-07T11:13:40 восстановлено хранилищ: 2, записей changelog: 1054
+  streams-1 2026-12-07T11:13:40 TaskCorrupted: локальное состояние без checkpoint стирается
+  streams-1 2026-12-07T11:13:40 задачи закрыты dirty
+  streams-1 2026-12-07T11:13:40 восстановлено хранилищ: 2, записей changelog: 1161
+  streams-2 2026-12-07T11:13:41 восстановлено хранилищ: 4, записей changelog: 2307
+  streams-2 2026-12-07T11:13:41 Состояние приложения: REBALANCING -> RUNNING
+  streams-1 2026-12-07T11:13:41 восстановлено хранилищ: 4, записей changelog: 1482
+  streams-2 2026-12-07T11:13:43 Состояние приложения: RUNNING -> REBALANCING
+  streams-2 2026-12-07T11:13:43 Состояние приложения: REBALANCING -> RUNNING
+  streams-1 2026-12-07T11:13:43 Состояние приложения: REBALANCING -> RUNNING
+  streams-2 2026-12-07T11:14:15 запуск JVM
+  streams-2 2026-12-07T11:14:15 Состояние приложения: CREATED -> REBALANCING
+  streams-2 2026-12-07T11:14:15 TaskCorrupted: локальное состояние без checkpoint стирается
+  streams-1 2026-12-07T11:14:32 поток отстранён (fenced), задачи закрываются как зомби
+  streams-1 2026-12-07T11:14:32 InvalidProducerEpochException: транзакция отменена координатором, эпоха продюсера повышена
+  streams-1 2026-12-07T11:14:32 задачи закрыты dirty
+  streams-2 2026-12-07T11:14:40 TaskCorrupted: локальное состояние без checkpoint стирается
+  streams-2 2026-12-07T11:14:40 задачи закрыты dirty
+  streams-2 2026-12-07T11:14:40 восстановлено хранилищ: 2, записей changelog: 1400
+  streams-1 2026-12-07T11:14:40 Состояние приложения: RUNNING -> REBALANCING
+  streams-1 2026-12-07T11:14:40 восстановлено хранилищ: 2, записей changelog: 2233
+  streams-2 2026-12-07T11:14:41 восстановлено хранилищ: 4, записей changelog: 4924
+  streams-1 2026-12-07T11:14:41 восстановлено хранилищ: 4, записей changelog: 4993
+  streams-1 2026-12-07T11:14:41 Состояние приложения: REBALANCING -> RUNNING
+  streams-2 2026-12-07T11:14:43 Состояние приложения: REBALANCING -> RUNNING
+  streams-1 2026-12-07T11:14:43 Состояние приложения: RUNNING -> REBALANCING
+  streams-1 2026-12-07T11:14:43 Состояние приложения: REBALANCING -> RUNNING

@@ -1,0 +1,15 @@
+→ Жду готовности кластера Kafka
+→ Удаляю старые топики
+→ Создаю топики
+Created topic transfers.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic eos.ledger.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic eos.balances.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic eos.duplicates.
+→ Настройки
+  Topic: transfers	TopicId: xYMGPMxURXyHlhem2iyNBQ	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+  Topic: eos.ledger	TopicId: GM3_xnHPQSSDKo6wczAjNA	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+  Topic: eos.balances	TopicId: rDF0rWqgTTCVpjcvY1QhKQ	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact
+  Topic: eos.duplicates	TopicId: u9GS9E0TTAWKJK7IkkiJ9Q	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1

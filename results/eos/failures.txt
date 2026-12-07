@@ -1,0 +1,12 @@
+[2026-12-07T11:11:57Z] опыт eos, гарантия exactly_once
+[2026-12-07T11:12:15Z] оба экземпляра в состоянии RUNNING
+[2026-12-07T11:12:15Z] $ docker compose run --rm tools generate.sh
+[2026-12-07T11:12:56Z] отправлено поставщиком: 1865 из 8949
+[2026-12-07T11:12:56Z] $ docker kill hw-transfers-streams-1
+[2026-12-07T11:13:15Z] $ docker start hw-transfers-streams-1
+[2026-12-07T11:13:56Z] отправлено поставщиком: 4720 из 8949
+[2026-12-07T11:13:56Z] $ docker kill hw-transfers-streams-2
+[2026-12-07T11:14:15Z] $ docker start hw-transfers-streams-2
+[2026-12-07T11:15:26Z] поставщик закончил отправку: 8949 записей в transfers
+[2026-12-07T11:15:33Z] отставание группы transfers-eos нулевое
+[2026-12-07T11:16:38Z] готово, результаты в results/eos/

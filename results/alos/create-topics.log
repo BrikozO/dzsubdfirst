@@ -1,0 +1,15 @@
+→ Жду готовности кластера Kafka
+→ Удаляю старые топики
+→ Создаю топики
+Created topic transfers.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic alos.ledger.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic alos.balances.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic alos.duplicates.
+→ Настройки
+  Topic: transfers	TopicId: riCbLNwSRqyrokBZSNdTHA	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+  Topic: alos.ledger	TopicId: YT7ic9jISeSrwcv_pDQxcA	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
+  Topic: alos.balances	TopicId: cqeZNoO5RAOSpLjb9AthTw	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact
+  Topic: alos.duplicates	TopicId: _IdUpC1zSwa1_TzpMTaegw	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,retention.ms=-1
